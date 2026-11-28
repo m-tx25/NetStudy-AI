@@ -25,6 +25,7 @@ from app.api import (
     comparisons,
     conversations,
     documents,
+    hardware,
     health,
     keys,
     knowledge_bases,
@@ -213,6 +214,10 @@ for router in (
     research.router,
     # 学术成果生成与导出（模块八）
     reports.router,
+    # 硬件端（ESP32 展示屏）：/api/hardware/dashboard，用设备令牌而不是 JWT
+    # 注意：这里统一由 settings.API_PREFIX（=/api）拼前缀，
+    # 所以 hardware.router 里只写 /dashboard，不要再写 /api/hardware 前缀，否则会变成 /api/api/hardware。
+    hardware.router,
 ):
     app.include_router(router, prefix=settings.API_PREFIX)
 
